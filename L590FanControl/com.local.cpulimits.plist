@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>             <string>com.local.cpulimits</string>
+    <!-- MSR 0x1A2 = 0x00640000: TjMax 100, TCC offset 0 -> throttle at 100 C instead of 70 C.
+         Re-applied hourly because hibernation/firmware can reset it. -->
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/local/bin/voltageshift</string>
+        <string>write</string>
+        <string>1A2</string>
+        <string>640000</string>
+    </array>
+    <key>RunAtLoad</key>         <true/>
+    <key>StartInterval</key>     <integer>3600</integer>
+    <key>StandardErrorPath</key> <string>/var/log/cpulimits.log</string>
+</dict>
+</plist>
